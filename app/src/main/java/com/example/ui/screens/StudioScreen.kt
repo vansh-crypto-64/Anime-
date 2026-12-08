@@ -98,6 +98,7 @@ fun StudioScreen(
     onPickFromGallery: () -> Unit,
     onPickFromFiles: () -> Unit,
     onSelectPreset: (AnimeStylePreset) -> Unit,
+    onIntensityChange: (Float) -> Unit,
     onInkChange: (Float) -> Unit,
     onSmoothChange: (Float) -> Unit,
     onVibranceChange: (Float) -> Unit,
@@ -140,6 +141,7 @@ fun StudioScreen(
                     isInspecting = isInspecting,
                     onChangeVideo = onPickFromGallery,
                     onSelectPreset = onSelectPreset,
+                    onIntensityChange = onIntensityChange,
                     onInkChange = onInkChange,
                     onSmoothChange = onSmoothChange,
                     onVibranceChange = onVibranceChange,
@@ -330,6 +332,7 @@ private fun ActiveVideoStudio(
     isInspecting: Boolean,
     onChangeVideo: () -> Unit,
     onSelectPreset: (AnimeStylePreset) -> Unit,
+    onIntensityChange: (Float) -> Unit,
     onInkChange: (Float) -> Unit,
     onSmoothChange: (Float) -> Unit,
     onVibranceChange: (Float) -> Unit,
@@ -507,10 +510,17 @@ private fun ActiveVideoStudio(
             )
 
             StudioSliderRow(
+                label = "Anime Style Strength",
+                value = filterConfig.animeIntensity,
+                onValueChange = onIntensityChange,
+                accentColor = SakuraPink,
+                tag = "slider_anime_intensity",
+            )
+            StudioSliderRow(
                 label = "Ink Linework",
                 value = filterConfig.inkStrength,
                 onValueChange = onInkChange,
-                accentColor = SakuraPink,
+                accentColor = CyberCyan,
                 tag = "slider_ink_strength",
             )
             StudioSliderRow(

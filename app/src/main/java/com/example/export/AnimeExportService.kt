@@ -62,6 +62,7 @@ class AnimeExportService : Service() {
                     inkStrength = intent.getFloatExtra(EXTRA_INK, preset.defaultInk),
                     celSmoothness = intent.getFloatExtra(EXTRA_SMOOTH, preset.defaultSmoothness),
                     colorVibrance = intent.getFloatExtra(EXTRA_VIBRANCE, preset.defaultVibrance),
+                    animeIntensity = intent.getFloatExtra(EXTRA_INTENSITY, preset.defaultIntensity),
                     resolution = resolution,
                     keepAudio = intent.getBooleanExtra(EXTRA_KEEP_AUDIO, true),
                     previewAnimeEnabled = true,
@@ -193,6 +194,7 @@ class AnimeExportService : Service() {
         private const val EXTRA_INK = "extra_ink"
         private const val EXTRA_SMOOTH = "extra_smooth"
         private const val EXTRA_VIBRANCE = "extra_vibrance"
+        private const val EXTRA_INTENSITY = "extra_intensity"
         private const val EXTRA_RES_ID = "extra_res_id"
         private const val EXTRA_KEEP_AUDIO = "extra_keep_audio"
 
@@ -210,6 +212,7 @@ class AnimeExportService : Service() {
                 putExtra(EXTRA_INK, config.inkStrength)
                 putExtra(EXTRA_SMOOTH, config.celSmoothness)
                 putExtra(EXTRA_VIBRANCE, config.colorVibrance)
+                putExtra(EXTRA_INTENSITY, config.animeIntensity)
                 putExtra(EXTRA_RES_ID, config.resolution.id)
                 putExtra(EXTRA_KEEP_AUDIO, config.keepAudio)
             }

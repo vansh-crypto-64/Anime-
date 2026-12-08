@@ -54,7 +54,7 @@ import androidx.media3.ui.compose.ContentFrame
 import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
 import com.example.data.VideoMetadataHelper
 import com.example.model.AnimeFilterConfig
-import com.example.shader.AnimeGlEffect
+import com.example.shader.AnimeGlEffects
 import com.example.ui.theme.CyberCyan
 import com.example.ui.theme.MidnightCanvas
 import com.example.ui.theme.MonoSmallStyle
@@ -108,7 +108,7 @@ fun AnimeVideoPlayer(
         }
     }
 
-    // Apply or update Media3 GPU AnimeGlEffect smoothly without losing playback position
+    // Apply or update Media3 2-pass GPU AnimeGlEffects smoothly without losing playback position
     LaunchedEffect(
         videoUri,
         applyAnimeEffect,
@@ -116,11 +116,12 @@ fun AnimeVideoPlayer(
         filterConfig?.inkStrength,
         filterConfig?.celSmoothness,
         filterConfig?.colorVibrance,
+        filterConfig?.animeIntensity,
     ) {
         val savedPos = player.currentPosition.coerceAtLeast(0L)
         val shouldPlay = player.playWhenReady
         val effects: List<Effect> = if (applyAnimeEffect && filterConfig != null) {
-            listOf(AnimeGlEffect(filterConfig))
+            AnimeGlEffects.create(filterConfig)
         } else {
             emptyList()
         }

@@ -21,7 +21,7 @@ import com.example.model.AnimeFilterConfig
 import com.example.model.ConvertedVideoItem
 import com.example.model.ExportState
 import com.example.model.SelectedVideoInfo
-import com.example.shader.AnimeGlEffect
+import com.example.shader.AnimeGlEffects
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -80,7 +80,7 @@ object AnimeExportCoordinator {
             if (targetH != null && (minSourceSide <= 0 || minSourceSide > targetH)) {
                 add(Presentation.createForHeight(targetH))
             }
-            add(AnimeGlEffect(config))
+            addAll(AnimeGlEffects.create(config))
         }
 
         val mediaItem = MediaItem.fromUri(videoInfo.uri)

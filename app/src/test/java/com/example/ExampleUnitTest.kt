@@ -30,6 +30,7 @@ class ExampleUnitTest {
             assertTrue(cfg.inkStrength in 0f..1f)
             assertTrue(cfg.celSmoothness in 0f..1f)
             assertTrue(cfg.colorVibrance in 0f..1f)
+            assertTrue(cfg.animeIntensity in 0f..1f)
             assertTrue(preset.celBands >= 3f)
         }
         assertTrue(ExportResolution.entries.any { it.targetHeight == null })

@@ -283,6 +283,7 @@ private fun AniMorphRootScreen(
                                     openDocumentLauncher.launch(arrayOf("video/*"))
                                 },
                                 onSelectPreset = viewModel::selectPreset,
+                                onIntensityChange = viewModel::updateAnimeIntensity,
                                 onInkChange = viewModel::updateInkStrength,
                                 onSmoothChange = viewModel::updateCelSmoothness,
                                 onVibranceChange = viewModel::updateColorVibrance,

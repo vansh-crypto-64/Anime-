@@ -103,10 +103,16 @@ class AniMorphViewModel(application: Application) : AndroidViewModel(application
                 inkStrength = preset.defaultInk,
                 celSmoothness = preset.defaultSmoothness,
                 colorVibrance = preset.defaultVibrance,
+                animeIntensity = preset.defaultIntensity,
                 previewAnimeEnabled = true,
             )
         }
         scheduleSamplePreviewRender(immediate = true)
+    }
+
+    fun updateAnimeIntensity(value: Float) {
+        _filterConfig.update { it.copy(animeIntensity = value.coerceIn(0f, 1f)) }
+        scheduleSamplePreviewRender(immediate = false)
     }
 
     fun updateInkStrength(value: Float) {
