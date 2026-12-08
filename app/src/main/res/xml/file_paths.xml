@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="anime_exports" path="anime_exports/" />
+    <cache-path name="anime_cache" path="anime_cache/" />
+</paths>

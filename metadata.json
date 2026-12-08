@@ -1,0 +1,6 @@
+{
+  "name": "AniMorph",
+  "description": "Convert videos of any duration into vivid cel-shaded anime style on your device with live preview and customizable ink and paint styles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
